@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  /* Heritage Bespoke Men's Atelier Palette (synced with Noolam luxury polish) */
+  --brand-primary: #5e1320;      /* Deep Oxblood Burgundy */
+  --brand-primary-deep: #2a0a10; /* Espresso Wine for ticker / deep chrome */
+  --brand-navy: #141c28;         /* Bespoke Midnight Navy */
+  --brand-gold: #c89d4c;         /* Brushed Brass Gold */
+  --brand-gold-soft: #e2c580;    /* Pale Gold Highlight */
+  --surface-white: #ffffff;
+  --surface-warm: #faf8f5;
+  --ink: #161412;
+  --ink-muted: #645d58;
+  --border-subtle: rgba(22, 20, 18, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-white);
+    color: var(--ink);
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--surface-white);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-display-condensed {
+  font-family: var(--font-oswald), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-wordmark {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(95deg, var(--brand-primary) 0%, #9b3828 48%, var(--brand-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-gold-brand {
+  background: linear-gradient(95deg, var(--brand-gold) 0%, var(--brand-primary) 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Studio pure-white seamless blending */
+.blend-white-stage {
+  mix-blend-mode: multiply;
+}
+
+/* Ticker marquee */
+@keyframes zoooty-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: zoooty-marquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Vertical editorial scroll columns for Atelier Film */
+@keyframes zoooty-scroll-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes zoooty-scroll-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-col-up {
+  animation: zoooty-scroll-up 34s linear infinite;
+}
+
+.animate-col-down {
+  animation: zoooty-scroll-down 38s linear infinite;
+}
+
+.animate-col-up:hover,
+.animate-col-down:hover {
+  animation-play-state: paused;
+}
+
+/* Ken Burns slow editorial motion for the center Atelier film */
+@keyframes zoooty-kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: zoooty-kenburns 22s ease-in-out infinite;
+}
+
+/* Scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-col-up,
+  .animate-col-down,
+  .animate-kenburns {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
