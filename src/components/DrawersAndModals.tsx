@@ -52,7 +52,7 @@ export default function DrawersAndModals() {
       {/* Shopping Bag Drawer */}
       {isBagOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex justify-end bg-[#161412]/50 backdrop-blur-sm"
           onClick={closeBag}
         >
           <aside
@@ -60,11 +60,11 @@ export default function DrawersAndModals() {
             aria-label="Shopping bag"
             className="flex h-full w-full max-w-[430px] flex-col bg-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-black/10 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[#d6d1cb]/60 px-6 py-5">
               <div className="flex items-center gap-2.5">
-                <ShoppingBag className="h-5 w-5 text-[#5e1320]" />
+                <ShoppingBag className="h-5 w-5 text-[#a92227]" />
                 <h2 className="text-[17px] font-bold text-[#161412]">Your Bag</h2>
-                <span className="rounded-full bg-[#f4eee5] px-2.5 py-0.5 text-[11px] font-bold text-[#5e1320]">
+                <span className="rounded-full border border-[#a92227]/20 bg-[#fdf2f2] px-2.5 py-0.5 text-[11px] font-bold text-[#a92227]">
                   {cart.reduce((s, i) => s + i.quantity, 0)}
                 </span>
               </div>
@@ -72,7 +72,7 @@ export default function DrawersAndModals() {
                 type="button"
                 onClick={closeBag}
                 aria-label="Close bag"
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-black/5"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#231e1d] transition hover:bg-[#f4f2ef]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -80,8 +80,8 @@ export default function DrawersAndModals() {
 
             <div className="flex-1 overflow-y-auto px-6 py-4">
               {cart.length === 0 ? (
-                <div className="flex h-full flex-col items-center justify-center text-center text-[#6d655f]">
-                  <ShoppingBag className="mb-3 h-10 w-10 text-[#c89d4c]/60" />
+                <div className="flex h-full flex-col items-center justify-center text-center text-[#5c5654]">
+                  <ShoppingBag className="mb-3 h-10 w-10 text-[#d6d1cb]" />
                   <p className="text-[15px] font-semibold text-[#161412]">
                     Your tailoring bag is empty
                   </p>
@@ -90,10 +90,10 @@ export default function DrawersAndModals() {
                   </p>
                 </div>
               ) : (
-                <ul className="divide-y divide-black/8">
+                <ul className="divide-y divide-[#d6d1cb]/50">
                   {cart.map((item) => (
                     <li key={`${item.id}-${item.size}`} className="flex gap-4 py-4">
-                      <div className="h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-black/8 bg-[#faf9f6] p-1">
+                      <div className="h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-[#d6d1cb]/60 bg-[#faf9f7] p-1">
                         <img
                           src={item.image}
                           alt={item.name}
@@ -109,32 +109,32 @@ export default function DrawersAndModals() {
                             type="button"
                             onClick={() => removeFromCart(item.id, item.size)}
                             aria-label={`Remove ${item.name}`}
-                            className="text-[#8c8279] hover:text-[#5e1320]"
+                            className="text-[#5c5654] transition hover:text-[#a92227]"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </div>
-                        <p className="text-[11.5px] text-[#6d655f] mt-0.5">
+                        <p className="text-[11.5px] text-[#5c5654] mt-0.5">
                           Size: {item.size} · {item.subtitle}
                         </p>
                         <div className="mt-2.5 flex items-center justify-between">
-                          <div className="inline-flex items-center rounded-full border border-black/15">
+                          <div className="inline-flex items-center rounded-full border border-[#d6d1cb]">
                             <button
                               type="button"
                               onClick={() => updateCartQuantity(item.id, item.size, -1)}
                               aria-label="Decrease quantity"
-                              className="px-2.5 py-1 hover:bg-black/5 rounded-l-full"
+                              className="px-2.5 py-1 hover:bg-[#f4f2ef] rounded-l-full"
                             >
                               <Minus className="h-3 w-3" />
                             </button>
-                            <span className="px-2 text-[12px] font-semibold">
+                            <span className="px-2 text-[12px] font-semibold text-[#161412]">
                               {item.quantity}
                             </span>
                             <button
                               type="button"
                               onClick={() => updateCartQuantity(item.id, item.size, 1)}
                               aria-label="Increase quantity"
-                              className="px-2.5 py-1 hover:bg-black/5 rounded-r-full"
+                              className="px-2.5 py-1 hover:bg-[#f4f2ef] rounded-r-full"
                             >
                               <Plus className="h-3 w-3" />
                             </button>
@@ -151,29 +151,29 @@ export default function DrawersAndModals() {
             </div>
 
             {cart.length > 0 && (
-              <div className="border-t border-black/10 bg-[#faf8f4] px-6 py-5">
+              <div className="border-t border-[#d6d1cb]/60 bg-[#faf9f7] px-6 py-5">
                 <div className="flex items-center justify-between text-[14px] mb-1">
-                  <span className="text-[#5c5550]">Estimated subtotal</span>
+                  <span className="text-[#5c5654]">Estimated subtotal</span>
                   <span className="text-[20px] font-bold text-[#161412]">
                     {formatINR(cartSubtotal)}
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[#7a7169] mb-4">
+                <p className="text-[11.5px] text-[#5c5654] mb-4">
                   Final fabric selection & bespoke measurements confirmed at our Salem showroom.
                 </p>
                 <a
                   href={buildWhatsAppBagLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#6b1422] py-3.5 text-[13.5px] font-semibold text-white shadow-md transition hover:bg-[#821b2c]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#a92227] py-3.5 text-[13.5px] font-semibold text-white shadow-md transition hover:bg-[#c4282e]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#e2c580]" />
+                  <MessageCircle className="h-4 w-4 text-white" />
                   <span>Reserve & Send via WhatsApp</span>
                 </a>
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="mt-2.5 w-full text-center text-[12px] font-medium text-[#7a7169] hover:text-[#5e1320]"
+                  className="mt-2.5 w-full text-center text-[12px] font-medium text-[#5c5654] transition hover:text-[#a92227]"
                 >
                   Clear bag
                 </button>
@@ -186,7 +186,7 @@ export default function DrawersAndModals() {
       {/* Wishlist Drawer */}
       {isWishlistOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex justify-end bg-[#161412]/50 backdrop-blur-sm"
           onClick={closeWishlist}
         >
           <aside
@@ -194,24 +194,24 @@ export default function DrawersAndModals() {
             aria-label="Saved wishlist"
             className="flex h-full w-full max-w-[400px] flex-col bg-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-black/10 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[#d6d1cb]/60 px-6 py-5">
               <div className="flex items-center gap-2.5">
-                <Heart className="h-5 w-5 text-[#5e1320]" fill="currentColor" />
+                <Heart className="h-5 w-5 text-[#a92227]" fill="currentColor" />
                 <h2 className="text-[17px] font-bold text-[#161412]">Saved Looks</h2>
               </div>
               <button
                 type="button"
                 onClick={closeWishlist}
                 aria-label="Close wishlist"
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-black/5"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#231e1d] transition hover:bg-[#f4f2ef]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto px-6 py-4">
               {wishlist.length === 0 ? (
-                <div className="flex h-full flex-col items-center justify-center text-center text-[#6d655f]">
-                  <Heart className="mb-3 h-10 w-10 text-[#c89d4c]/60" />
+                <div className="flex h-full flex-col items-center justify-center text-center text-[#5c5654]">
+                  <Heart className="mb-3 h-10 w-10 text-[#d6d1cb]" />
                   <p className="text-[15px] font-semibold text-[#161412]">
                     No saved pieces yet
                   </p>
@@ -220,10 +220,10 @@ export default function DrawersAndModals() {
                   </p>
                 </div>
               ) : (
-                <ul className="divide-y divide-black/8">
+                <ul className="divide-y divide-[#d6d1cb]/50">
                   {wishlist.map((item) => (
                     <li key={item.id} className="flex items-center gap-4 py-4">
-                      <div className="h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-black/8 bg-[#faf9f6] p-1">
+                      <div className="h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-[#d6d1cb]/60 bg-[#faf9f7] p-1">
                         <img
                           src={item.image}
                           alt={item.name}
@@ -234,7 +234,7 @@ export default function DrawersAndModals() {
                         <p className="truncate text-[14px] font-semibold text-[#161412]">
                           {item.name}
                         </p>
-                        <p className="text-[12px] text-[#6d655f]">{formatINR(item.price)}</p>
+                        <p className="text-[12px] text-[#5c5654]">{formatINR(item.price)}</p>
                         <div className="mt-2 flex items-center gap-2">
                           <button
                             type="button"
@@ -248,14 +248,14 @@ export default function DrawersAndModals() {
                                 size: item.size ?? "Custom",
                               })
                             }
-                            className="rounded-full bg-[#6b1422] px-3.5 py-1 text-[11.5px] font-semibold text-white hover:bg-[#821b2c]"
+                            className="rounded-full bg-[#a92227] px-3.5 py-1 text-[11.5px] font-semibold text-white transition hover:bg-[#c4282e]"
                           >
                             Move to bag
                           </button>
                           <button
                             type="button"
                             onClick={() => toggleWishlist(item)}
-                            className="text-[11.5px] text-[#7a7169] hover:text-[#5e1320]"
+                            className="text-[11.5px] text-[#5c5654] transition hover:text-[#a92227]"
                           >
                             Remove
                           </button>
@@ -273,7 +273,7 @@ export default function DrawersAndModals() {
       {/* Visit the Store / Book Fitting Modal */}
       {isStoreModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161412]/60 p-4 backdrop-blur-sm"
           onClick={() => {
             setBooked(false);
             closeStoreModal();
@@ -284,18 +284,20 @@ export default function DrawersAndModals() {
             aria-modal="true"
             aria-label="Visit Zoooty Salem Showroom"
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[540px] overflow-hidden rounded-3xl bg-white shadow-2xl border border-[#c89d4c]/40"
+            className="relative w-full max-w-[540px] overflow-hidden rounded-3xl border border-[#d6d1cb] bg-white shadow-2xl"
           >
-            <div className="bg-[#240a10] px-7 py-6 text-white flex items-start justify-between">
+            <div className="flex items-start justify-between border-b border-white/12 bg-[#181514] px-7 py-6 text-white">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.22em] text-[#e2c580] uppercase">
-                  Zoooty Bespoke Atelier
-                </p>
-                <h2 className="mt-1 font-wordmark text-[28px] font-semibold">
+                <img
+                  src="/images/logo/zoooty-logo-light.png"
+                  alt="Zoooty — Mens Tailor in Salem"
+                  className="h-9 w-auto object-contain mb-2"
+                />
+                <h2 className="font-wordmark text-[26px] font-semibold leading-tight">
                   Visit Our Salem Showroom
                 </h2>
                 {storeModalContext && (
-                  <p className="mt-1 text-[12px] text-[#e2c580]/90">
+                  <p className="mt-1 text-[12px] font-medium text-[#e0343a]">
                     {storeModalContext}
                   </p>
                 )}
@@ -307,26 +309,26 @@ export default function DrawersAndModals() {
                   closeStoreModal();
                 }}
                 aria-label="Close modal"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="p-7">
-              <div className="space-y-2.5 rounded-2xl bg-[#faf8f4] p-4 text-[13px] text-[#2c2520] border border-black/5">
+              <div className="space-y-2.5 rounded-2xl border border-[#d6d1cb]/70 bg-[#f4f2ef] p-4 text-[13px] text-[#231e1d]">
                 <p className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#5e1320] mt-0.5" />
+                  <MapPin className="h-4 w-4 shrink-0 text-[#a92227] mt-0.5" />
                   <span>
                     <strong>{BRAND.primaryAddress}</strong>, {BRAND.landmark}, {BRAND.cityStatePin}
                   </span>
                 </p>
                 <p className="flex items-center gap-2.5">
-                  <Clock className="h-4 w-4 shrink-0 text-[#5e1320]" />
+                  <Clock className="h-4 w-4 shrink-0 text-[#a92227]" />
                   <span>{BRAND.hours}</span>
                 </p>
                 <p className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-[#5e1320]" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#a92227]" />
                   <span>{BRAND.phones.join(" · ")}</span>
                 </p>
               </div>
@@ -346,9 +348,9 @@ export default function DrawersAndModals() {
                     href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(`Hi Zoooty Salem, I'd like to book a fitting.\nName: ${customerName}\nPhone: ${customerPhone}\nPreferred Date: ${preferredDate || "Flexible"}\nGarment: ${garmentNote || storeModalContext || "Bespoke Suit / Groom Wear"}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#6b1422] px-6 py-2.5 text-[13px] font-semibold text-white hover:bg-[#821b2c]"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#a92227] px-6 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#c4282e]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#e2c580]" />
+                    <MessageCircle className="h-4 w-4 text-white" />
                     Send via WhatsApp
                   </a>
                 </div>
@@ -361,7 +363,7 @@ export default function DrawersAndModals() {
                       placeholder="Your name"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="rounded-xl border border-black/15 px-4 py-2.5 text-[13.5px] focus:border-[#5e1320] focus:outline-none"
+                      className="rounded-xl border border-[#d6d1cb] bg-white px-4 py-2.5 text-[13.5px] text-[#161412] placeholder:text-[#5c5654]/70 focus:border-[#a92227] focus:outline-none"
                     />
                     <input
                       required
@@ -369,7 +371,7 @@ export default function DrawersAndModals() {
                       placeholder="Mobile number"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="rounded-xl border border-black/15 px-4 py-2.5 text-[13.5px] focus:border-[#5e1320] focus:outline-none"
+                      className="rounded-xl border border-[#d6d1cb] bg-white px-4 py-2.5 text-[13.5px] text-[#161412] placeholder:text-[#5c5654]/70 focus:border-[#a92227] focus:outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -377,19 +379,19 @@ export default function DrawersAndModals() {
                       type="date"
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
-                      className="rounded-xl border border-black/15 px-4 py-2.5 text-[13.5px] focus:border-[#5e1320] focus:outline-none"
+                      className="rounded-xl border border-[#d6d1cb] bg-white px-4 py-2.5 text-[13.5px] text-[#161412] placeholder:text-[#5c5654]/70 focus:border-[#a92227] focus:outline-none"
                     />
                     <input
                       type="text"
                       placeholder="Suit, Bandhgala, Groom Wear..."
                       value={garmentNote}
                       onChange={(e) => setGarmentNote(e.target.value)}
-                      className="rounded-xl border border-black/15 px-4 py-2.5 text-[13.5px] focus:border-[#5e1320] focus:outline-none"
+                      className="rounded-xl border border-[#d6d1cb] bg-white px-4 py-2.5 text-[13.5px] text-[#161412] placeholder:text-[#5c5654]/70 focus:border-[#a92227] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#6b1422] py-3 text-[13.5px] font-semibold text-white shadow-md transition hover:bg-[#821b2c]"
+                    className="w-full rounded-full bg-[#a92227] py-3 text-[13.5px] font-semibold text-white shadow-md transition hover:bg-[#c4282e]"
                   >
                     Confirm Appointment Request
                   </button>
@@ -405,7 +407,7 @@ export default function DrawersAndModals() {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="rounded-full bg-[#1a0f0c]/95 px-5 py-2.5 text-[12.5px] font-medium text-white shadow-xl border border-[#c89d4c]/40 backdrop-blur"
+            className="rounded-full border border-white/18 bg-[#181514]/95 px-5 py-2.5 text-[12.5px] font-medium text-white shadow-xl backdrop-blur"
           >
             {t.text}
           </div>

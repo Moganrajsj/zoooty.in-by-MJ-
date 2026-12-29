@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  /* Heritage Bespoke Men's Atelier Palette (synced with Noolam luxury polish) */
-  --brand-primary: #5e1320;      /* Deep Oxblood Burgundy */
-  --brand-primary-deep: #2a0a10; /* Espresso Wine for ticker / deep chrome */
-  --brand-navy: #141c28;         /* Bespoke Midnight Navy */
-  --brand-gold: #c89d4c;         /* Brushed Brass Gold */
-  --brand-gold-soft: #e2c580;    /* Pale Gold Highlight */
+  /* Official Zoooty Mens Tailor Palette — Zoooty Crimson, Suiting Charcoal & Crisp Shirt White */
+  --brand-primary: #a92227;      /* Zoooty Crimson Red (logo tie & ZOOOTY serif) */
+  --brand-primary-deep: #181514; /* Deepest Suiting Charcoal for ticker / deep chrome */
+  --brand-charcoal: #231e1d;     /* Suiting Charcoal (logo suit & script) */
+  --brand-navy: #231e1d;         /* Legacy alias mapped to Suiting Charcoal */
+  --brand-gold: #a92227;         /* Legacy accent alias mapped to Zoooty Crimson */
+  --brand-gold-soft: #d6d1cb;    /* Crisp Silver-Stone Hairline */
   --surface-white: #ffffff;
-  --surface-warm: #faf8f5;
+  --surface-warm: #faf9f7;
+  --surface-stone: #f4f2ef;
   --ink: #161412;
-  --ink-muted: #645d58;
+  --ink-muted: #5c5654;
   --border-subtle: rgba(22, 20, 18, 0.1);
 }
 
@@ -25,7 +27,7 @@
   body {
     background-color: var(--surface-white);
     color: var(--ink);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -45,14 +47,14 @@
 }
 
 .text-gradient-brand {
-  background: linear-gradient(95deg, var(--brand-primary) 0%, #9b3828 48%, var(--brand-gold) 100%);
+  background: linear-gradient(95deg, #a92227 0%, #d42c32 50%, #231e1d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-gold-brand {
-  background: linear-gradient(95deg, var(--brand-gold) 0%, var(--brand-primary) 72%);
+  background: linear-gradient(95deg, #a92227 0%, #d42c32 50%, #231e1d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

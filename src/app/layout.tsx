@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Oswald, Cormorant_Garamond } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Oswald,
+  Cormorant_Garamond,
+  Archivo_Black,
+  Bodoni_Moda,
+} from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 
@@ -24,10 +30,28 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const archivoBlack = Archivo_Black({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-archivo-black",
+  display: "block",
+});
+
+const bodoniItalic = Bodoni_Moda({
+  weight: ["600", "700"],
+  style: ["italic"],
+  subsets: ["latin"],
+  variable: "--font-bodoni-italic",
+  display: "block",
+});
+
 export const metadata: Metadata = {
   title: "ZOOOTY — Bespoke Men's Tailor in Salem | Suits, Bandhgalas & Groom Wear",
   description:
     "Salem's premier bespoke men's tailoring house at Monty Plaza, Five Roads. Custom wedding suits, formal court suits, blazers, Jodhpuri bandhgalas, sherwanis, and fine suiting.",
+  icons: {
+    icon: "/images/logo/zoooty-mark.png",
+  },
 };
 
 export default function RootLayout({
@@ -38,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${oswald.variable} ${cormorant.variable}`}
+      className={`${plusJakarta.variable} ${oswald.variable} ${cormorant.variable} ${archivoBlack.variable} ${bodoniItalic.variable}`}
     >
       <body className="min-h-screen bg-white text-[#161412] antialiased">
         <StoreProvider>{children}</StoreProvider>

@@ -59,18 +59,18 @@ export default function TheRack() {
   return (
     <section
       id="the-rack"
-      className="relative w-full border-t border-black/5 bg-white py-20 sm:py-24 overflow-hidden"
+      className="relative w-full border-t border-[#d6d1cb]/60 bg-white py-20 sm:py-24 overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10 md:px-14">
         {/* Heading */}
         <div className="text-center">
-          <div className="mb-3 inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#6d655f] uppercase">
-            <span className="inline-block h-[1px] w-7 bg-[#c89d4c]" />
+          <div className="mb-3 inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#5c5654] uppercase">
+            <span className="inline-block h-[1px] w-7 bg-[#a92227]" />
             <span>THE COLLECTION</span>
           </div>
           <h2 className="text-[clamp(2.2rem,4.6vw,3.7rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#161412]">
             Every piece,{" "}
-            <span className="text-gradient-gold-brand">on the rail.</span>
+            <span className="text-gradient-brand">on the rail.</span>
           </h2>
         </div>
 
@@ -92,14 +92,14 @@ export default function TheRack() {
                 }}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition-all duration-200 ${
                   active
-                    ? "border-[#c89d4c] bg-[#6b1422] text-white shadow-[0_6px_20px_rgba(107,20,34,0.28)] ring-2 ring-[#c89d4c]/40 ring-offset-2"
-                    : "border-[#e6dfd3] bg-white text-[#1d1916] hover:border-[#c89d4c] hover:bg-[#faf7f2]"
+                    ? "border-[#231e1d] bg-[#231e1d] text-white shadow-[0_6px_20px_rgba(35,30,29,0.2)] ring-2 ring-[#a92227]/25 ring-offset-2"
+                    : "border-[#d6d1cb] bg-white text-[#231e1d] hover:border-[#a92227] hover:bg-[#faf9f7]"
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10.5px] font-bold ${
-                    active ? "bg-white text-[#5e1320]" : "bg-[#f4eee5] text-[#7a5b32]"
+                    active ? "bg-[#a92227] text-white" : "bg-[#f4f2ef] text-[#5c5654]"
                   }`}
                 >
                   {count}
@@ -109,22 +109,22 @@ export default function TheRack() {
           })}
         </div>
 
-        {/* Chrome Rail Stage */}
+        {/* Tailored Rail Stage */}
         <div className="relative mt-14 min-h-[420px] sm:min-h-[450px]">
           <div
             className={`transition-all duration-500 ${
               selectedProduct ? "blur-md opacity-35 scale-[0.98] pointer-events-none" : ""
             }`}
           >
-            {/* Chrome Wardrobe Rod */}
+            {/* Silver-Stone Wardrobe Rod & Suiting Charcoal Brackets */}
             <div className="relative mx-auto max-w-[1160px] pt-2">
-              <div className="relative h-[8px] w-full rounded-full bg-gradient-to-b from-[#f3f3f3] via-[#b8b8ba] to-[#87878a] shadow-[0_3px_8px_rgba(0,0,0,0.14)]">
-                {/* Chrome end-cap spheres */}
-                <span className="absolute -left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-gradient-to-br from-white via-[#c7c7ca] to-[#7a7a7e] shadow" />
-                <span className="absolute -right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-gradient-to-br from-white via-[#c7c7ca] to-[#7a7a7e] shadow" />
+              <div className="relative h-[8px] w-full rounded-full bg-gradient-to-b from-[#faf9f7] via-[#d6d1cb] to-[#96908b] shadow-[0_3px_8px_rgba(22,20,18,0.14)]">
+                {/* Tailored charcoal end-cap brackets */}
+                <span className="absolute -left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#3a3331] via-[#231e1d] to-[#161412] ring-1 ring-[#d6d1cb] shadow" />
+                <span className="absolute -right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#3a3331] via-[#231e1d] to-[#161412] ring-1 ring-[#d6d1cb] shadow" />
               </div>
 
-              {/* Hanging Garments — apex-cropped transparent PNGs hooked directly over the chrome rod */}
+              {/* Hanging Garments — apex-cropped transparent PNGs hooked directly over the rail */}
               <div className="no-scrollbar -mt-[14px] flex items-start justify-center gap-0 overflow-x-auto px-4 pb-10 pt-0 sm:gap-1 lg:gap-3">
                 {filtered.map((item) => {
                   const isHovered = hoveredId === item.id;
@@ -148,7 +148,7 @@ export default function TheRack() {
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="h-full w-full object-contain object-top drop-shadow-[0_14px_20px_rgba(22,18,14,0.16)]"
+                          className="h-full w-full object-contain object-top drop-shadow-[0_14px_20px_rgba(22,20,18,0.16)]"
                         />
                       </div>
                     </button>
@@ -156,15 +156,20 @@ export default function TheRack() {
                 })}
               </div>
 
-              {/* Dynamic Hover Name & Price Line */}
-              <div className="mt-2 h-8 text-center">
+              {/* Dynamic Hover Name & Price Card */}
+              <div className="mt-2 flex min-h-[36px] items-center justify-center text-center">
                 {hoveredItem ? (
-                  <p className="text-[12px] font-semibold tracking-[0.16em] text-[#5c534c] uppercase transition-all">
-                    {hoveredItem.name} ·{" "}
-                    <span className="text-[#161412]">{formatINR(hoveredItem.price)}</span>
-                  </p>
+                  <div className="inline-flex items-center gap-2.5 rounded-full border border-[#d6d1cb]/80 bg-[#faf9f7] px-4 py-1.5 shadow-[0_2px_10px_rgba(22,20,18,0.05)] transition-all">
+                    <span className="text-[12px] font-semibold tracking-[0.16em] text-[#231e1d] uppercase">
+                      {hoveredItem.name}
+                    </span>
+                    <span className="h-1 w-1 rounded-full bg-[#a92227]" />
+                    <span className="text-[12px] font-bold tracking-[0.12em] text-[#a92227]">
+                      {formatINR(hoveredItem.price)}
+                    </span>
+                  </div>
                 ) : (
-                  <p className="text-[11.5px] tracking-[0.14em] text-[#8c8279] uppercase">
+                  <p className="text-[11.5px] tracking-[0.14em] text-[#5c5654] uppercase">
                     Hover a hanger to preview · Click to inspect
                   </p>
                 )}
@@ -178,13 +183,13 @@ export default function TheRack() {
               role="dialog"
               aria-modal="true"
               aria-label={selectedProduct.name}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-white/82 backdrop-blur-md p-4 sm:p-8"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-white/85 backdrop-blur-md p-4 sm:p-8"
             >
               {/* Close button top right */}
               <button
                 type="button"
                 onClick={() => setSelectedProduct(null)}
-                className="fixed top-6 right-6 z-50 inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-[11.5px] font-bold tracking-[0.18em] text-[#161412] uppercase shadow-sm transition hover:bg-[#161412] hover:text-white"
+                className="fixed top-6 right-6 z-50 inline-flex items-center gap-2 rounded-full border border-[#d6d1cb] bg-white px-4 py-2 text-[11.5px] font-bold tracking-[0.18em] text-[#161412] uppercase shadow-sm transition hover:border-[#231e1d] hover:bg-[#231e1d] hover:text-white"
               >
                 <span>Close</span>
                 <X className="h-3.5 w-3.5" />
@@ -195,7 +200,7 @@ export default function TheRack() {
                 type="button"
                 onClick={() => navigateDetail(-1)}
                 aria-label="Previous garment"
-                className="fixed left-4 sm:left-10 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-[#161412] shadow-md transition hover:border-[#5e1320] hover:bg-[#5e1320] hover:text-white"
+                className="fixed left-4 sm:left-10 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[#d6d1cb] bg-white text-[#231e1d] shadow-md transition hover:border-[#a92227] hover:bg-[#a92227] hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -203,7 +208,7 @@ export default function TheRack() {
                 type="button"
                 onClick={() => navigateDetail(1)}
                 aria-label="Next garment"
-                className="fixed right-4 sm:right-10 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-[#161412] shadow-md transition hover:border-[#5e1320] hover:bg-[#5e1320] hover:text-white"
+                className="fixed right-4 sm:right-10 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[#d6d1cb] bg-white text-[#231e1d] shadow-md transition hover:border-[#a92227] hover:bg-[#a92227] hover:text-white"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -215,43 +220,43 @@ export default function TheRack() {
                     <img
                       src={selectedProduct.image}
                       alt={selectedProduct.name}
-                      className="blend-white-stage h-full w-full object-contain drop-shadow-[0_24px_36px_rgba(0,0,0,0.18)]"
+                      className="blend-white-stage h-full w-full object-contain drop-shadow-[0_24px_36px_rgba(22,20,18,0.18)]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl border border-[#c89d4c]/40 bg-[#faf7f2] p-6 text-left shadow-inner">
-                      <p className="text-[10px] font-bold tracking-[0.2em] text-[#8a6a2a] uppercase">
+                    <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl border border-[#d6d1cb] bg-[#faf9f7] p-6 text-left shadow-inner">
+                      <p className="text-[10px] font-bold tracking-[0.2em] text-[#a92227] uppercase">
                         Tailoring Specification
                       </p>
                       <h4 className="mt-1 text-[16px] font-bold text-[#161412]">
                         Rear Vent & Construction
                       </h4>
                       <dl className="mt-4 w-full space-y-2.5 text-[12.5px]">
-                        <div className="flex justify-between border-b border-black/8 pb-1.5">
-                          <dt className="text-[#6d655f]">Cloth</dt>
+                        <div className="flex justify-between border-b border-[#d6d1cb]/70 pb-1.5">
+                          <dt className="text-[#5c5654]">Cloth</dt>
                           <dd className="font-semibold text-[#161412] text-right">
                             {selectedProduct.fabric}
                           </dd>
                         </div>
-                        <div className="flex justify-between border-b border-black/8 pb-1.5">
-                          <dt className="text-[#6d655f]">Collar / Lapel</dt>
+                        <div className="flex justify-between border-b border-[#d6d1cb]/70 pb-1.5">
+                          <dt className="text-[#5c5654]">Collar / Lapel</dt>
                           <dd className="font-semibold text-[#161412]">
                             {selectedProduct.lapelOrCollar}
                           </dd>
                         </div>
-                        <div className="flex justify-between border-b border-black/8 pb-1.5">
-                          <dt className="text-[#6d655f]">Silhouette</dt>
+                        <div className="flex justify-between border-b border-[#d6d1cb]/70 pb-1.5">
+                          <dt className="text-[#5c5654]">Silhouette</dt>
                           <dd className="font-semibold text-[#161412]">
                             {selectedProduct.fit}
                           </dd>
                         </div>
-                        <div className="flex justify-between border-b border-black/8 pb-1.5">
-                          <dt className="text-[#6d655f]">Turnaround</dt>
+                        <div className="flex justify-between border-b border-[#d6d1cb]/70 pb-1.5">
+                          <dt className="text-[#5c5654]">Turnaround</dt>
                           <dd className="font-semibold text-[#161412]">
                             {selectedProduct.leadTime}
                           </dd>
                         </div>
                       </dl>
-                      <p className="mt-4 text-[12px] leading-relaxed text-[#5c5550]">
+                      <p className="mt-4 text-[12px] leading-relaxed text-[#5c5654]">
                         {selectedProduct.craftNote}
                       </p>
                     </div>
@@ -261,19 +266,19 @@ export default function TheRack() {
                 <h3 className="mt-4 text-[16px] font-bold tracking-[0.12em] text-[#161412] uppercase">
                   {selectedProduct.name}
                 </h3>
-                <p className="mt-1 text-[14px] font-medium text-[#5c5550]">
+                <p className="mt-1 text-[14px] font-semibold text-[#a92227]">
                   {formatINR(selectedProduct.price)}.00
                 </p>
 
                 {/* Front / Specs Toggle */}
-                <div className="mt-3.5 inline-flex items-center rounded-full border border-black/15 bg-white p-0.5 shadow-sm">
+                <div className="mt-3.5 inline-flex items-center rounded-full border border-[#d6d1cb] bg-[#faf9f7] p-0.5 shadow-sm">
                   <button
                     type="button"
                     onClick={() => setViewSide("front")}
                     className={`rounded-full px-4 py-1 text-[10.5px] font-bold tracking-[0.14em] uppercase transition ${
                       viewSide === "front"
-                        ? "bg-[#161412] text-white"
-                        : "text-[#5c5550] hover:text-[#161412]"
+                        ? "bg-[#231e1d] text-white"
+                        : "text-[#5c5654] hover:text-[#161412]"
                     }`}
                   >
                     Front
@@ -283,8 +288,8 @@ export default function TheRack() {
                     onClick={() => setViewSide("back")}
                     className={`rounded-full px-4 py-1 text-[10.5px] font-bold tracking-[0.14em] uppercase transition ${
                       viewSide === "back"
-                        ? "bg-[#161412] text-white"
-                        : "text-[#5c5550] hover:text-[#161412]"
+                        ? "bg-[#231e1d] text-white"
+                        : "text-[#5c5654] hover:text-[#161412]"
                     }`}
                   >
                     Details
@@ -300,8 +305,8 @@ export default function TheRack() {
                       onClick={() => setSelectedSize(sz)}
                       className={`flex h-9 min-w-[38px] items-center justify-center rounded-full border px-3 text-[12px] font-semibold transition ${
                         selectedSize === sz
-                          ? "border-[#5e1320] bg-[#5e1320] text-white"
-                          : "border-black/15 bg-white text-[#161412] hover:border-[#5e1320]"
+                          ? "border-[#231e1d] bg-[#231e1d] text-white shadow-sm"
+                          : "border-[#d6d1cb] bg-white text-[#161412] hover:border-[#a92227] hover:text-[#a92227]"
                       }`}
                     >
                       {sz}
@@ -328,8 +333,8 @@ export default function TheRack() {
                     }}
                     className={`flex-1 rounded-full py-3 text-[12px] font-bold tracking-[0.16em] uppercase transition ${
                       selectedSize
-                        ? "bg-[#6b1422] text-white shadow-lg hover:bg-[#821b2c]"
-                        : "bg-[#dad8d4] text-white cursor-not-allowed"
+                        ? "bg-[#a92227] text-white shadow-[0_10px_24px_rgba(169,34,39,0.28)] hover:bg-[#c4282e] active:bg-[#8c1b20]"
+                        : "border border-[#d6d1cb] bg-[#f4f2ef] text-[#5c5654] cursor-not-allowed"
                     }`}
                   >
                     {selectedSize ? `Add to bag · ${selectedSize}` : "Select a size"}
@@ -349,8 +354,8 @@ export default function TheRack() {
                     aria-label="Toggle wishlist"
                     className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
                       isWishlisted(selectedProduct.id)
-                        ? "border-[#5e1320] bg-[#5e1320]/10 text-[#5e1320]"
-                        : "border-black/15 bg-white text-[#161412] hover:border-[#5e1320]"
+                        ? "border-[#a92227] bg-[#fdf2f2] text-[#a92227]"
+                        : "border-[#d6d1cb] bg-white text-[#231e1d] hover:border-[#a92227] hover:text-[#a92227]"
                     }`}
                   >
                     <Heart
@@ -365,7 +370,7 @@ export default function TheRack() {
                   <button
                     type="button"
                     onClick={() => setShowAvailability((v) => !v)}
-                    className="border-b border-black/40 text-[10.5px] font-bold tracking-[0.16em] text-[#161412] uppercase hover:border-[#5e1320] hover:text-[#5e1320]"
+                    className="border-b border-[#a92227]/60 pb-0.5 text-[10.5px] font-bold tracking-[0.16em] text-[#a92227] uppercase transition hover:border-[#c4282e] hover:text-[#c4282e]"
                   >
                     See availability
                   </button>
@@ -376,7 +381,7 @@ export default function TheRack() {
                       setSelectedProduct(null);
                       openStoreModal(`Custom measurement for ${name}`);
                     }}
-                    className="inline-flex items-center gap-1 border-b border-[#c89d4c] text-[10.5px] font-bold tracking-[0.16em] text-[#7a5b1e] uppercase"
+                    className="inline-flex items-center gap-1 border-b border-[#231e1d]/50 pb-0.5 text-[10.5px] font-bold tracking-[0.16em] text-[#231e1d] uppercase transition hover:border-[#a92227] hover:text-[#a92227]"
                   >
                     <Ruler className="h-3 w-3" />
                     Book Measure
@@ -384,8 +389,8 @@ export default function TheRack() {
                 </div>
 
                 {showAvailability && (
-                  <div className="mt-3 flex items-center gap-2 rounded-full bg-[#f4efe5] px-4 py-1.5 text-[11.5px] font-medium text-[#3b2d1b]">
-                    <Check className="h-3.5 w-3.5 text-[#1f6e4a]" />
+                  <div className="mt-3 flex items-center gap-2 rounded-full border border-[#d6d1cb] bg-[#f4f2ef] px-4 py-1.5 text-[11.5px] font-medium text-[#231e1d]">
+                    <Check className="h-3.5 w-3.5 text-[#a92227]" />
                     <span>{selectedProduct.availability}</span>
                   </div>
                 )}
@@ -395,7 +400,7 @@ export default function TheRack() {
         </div>
 
         {/* Bottom Caption Bar */}
-        <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-black/5 pt-4 text-[10.5px] font-medium tracking-[0.16em] text-[#7d746b] uppercase sm:flex-row">
+        <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-[#d6d1cb]/60 pt-4 text-[10.5px] font-medium tracking-[0.16em] text-[#5c5654] uppercase sm:flex-row">
           <span>
             Explore the collection · {filtered.length}{" "}
             {filtered.length === 1 ? "piece" : "pieces"}

@@ -1,3 +1,4 @@
+import LogoRevealIntro from "@/components/LogoRevealIntro";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TickerStrip from "@/components/TickerStrip";
@@ -9,12 +10,14 @@ import AtelierFilm from "@/components/AtelierFilm";
 import AtelierReels from "@/components/AtelierReels";
 import GroomCollection from "@/components/GroomCollection";
 import OurCraftSection from "@/components/OurCraftSection";
+import FreightScrollShowcase from "@/components/FreightScrollShowcase";
 import Footer from "@/components/Footer";
 import DrawersAndModals from "@/components/DrawersAndModals";
 
 export default function HomePage() {
   return (
     <main className="min-h-screen w-full bg-white text-[#161412]">
+      <LogoRevealIntro />
       <Navbar />
       <Hero />
       <TickerStrip />
@@ -26,6 +29,7 @@ export default function HomePage() {
       <AtelierReels />
       <GroomCollection />
       <OurCraftSection />
+      <FreightScrollShowcase />
       <Footer />
       <DrawersAndModals />
     </main>

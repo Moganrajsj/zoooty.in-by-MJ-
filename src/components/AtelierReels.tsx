@@ -50,18 +50,18 @@ export default function AtelierReels() {
         {/* Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-3 flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#6d655f] uppercase">
-              <span className="inline-block h-[1px] w-7 bg-[#c89d4c]" />
+            <div className="mb-3 flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#5c5654] uppercase">
+              <span className="inline-block h-[1px] w-7 bg-[#a92227]" />
               <span>THE ATELIER REELS</span>
             </div>
             <h2 className="text-[clamp(2.2rem,4.6vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#161412]">
               Tailoring,{" "}
-              <span className="text-gradient-gold-brand">in motion.</span>
+              <span className="text-gradient-brand">in motion.</span>
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-4 md:items-end">
-            <p className="max-w-[330px] text-[13.5px] leading-relaxed text-[#5c5550] md:text-right">
+            <p className="max-w-[330px] text-[13.5px] leading-relaxed text-[#5c5654] md:text-right">
               Five bespoke stories filmed inside Salem fitting rooms, sunlit
               verandas, and wedding evenings. Tap the centre reel to watch full
               screen.
@@ -71,7 +71,7 @@ export default function AtelierReels() {
                 type="button"
                 onClick={() => selectIndex(activeIndex - 1)}
                 aria-label="Previous reel"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-[#161412] transition hover:border-[#5e1320] hover:bg-[#5e1320] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6d1cb] text-[#161412] transition hover:border-[#231e1d] hover:bg-[#231e1d] hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -79,7 +79,7 @@ export default function AtelierReels() {
                 type="button"
                 onClick={() => setAutoPlay((v) => !v)}
                 aria-label={autoPlay ? "Pause reel carousel" : "Play reel carousel"}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#161412] text-white transition hover:bg-[#5e1320]"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#231e1d] text-white transition hover:bg-[#a92227]"
               >
                 {autoPlay ? (
                   <Pause className="h-3.5 w-3.5" />
@@ -91,7 +91,7 @@ export default function AtelierReels() {
                 type="button"
                 onClick={() => selectIndex(activeIndex + 1)}
                 aria-label="Next reel"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-[#161412] transition hover:border-[#5e1320] hover:bg-[#5e1320] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6d1cb] text-[#161412] transition hover:border-[#231e1d] hover:bg-[#231e1d] hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -131,8 +131,8 @@ export default function AtelierReels() {
                 zIndex,
                 transformStyle: "preserve-3d",
               }}
-              className={`group absolute h-[380px] w-[225px] overflow-hidden rounded-[22px] bg-[#161210] text-left shadow-[0_26px_60px_rgba(20,14,12,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[410px] sm:w-[242px] focus:outline-none ${
-                isCenter ? "ring-2 ring-[#c89d4c]/60" : ""
+              className={`group absolute h-[380px] w-[225px] overflow-hidden rounded-[22px] bg-[#181514] text-left shadow-[0_26px_60px_rgba(24,21,20,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[410px] sm:w-[242px] focus:outline-none ${
+                isCenter ? "ring-2 ring-[#a92227]" : "ring-1 ring-white/10"
               }`}
             >
               <img
@@ -142,14 +142,14 @@ export default function AtelierReels() {
                   isCenter ? "group-hover:scale-105" : ""
                 }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/15 to-black/38" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#181514]/90 via-black/15 to-black/38" />
 
               {/* Top metadata */}
               <div className="absolute inset-x-4 top-4 flex items-center justify-between text-[10px] font-bold tracking-[0.14em] text-white uppercase">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 backdrop-blur-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 backdrop-blur-sm">
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      isCenter ? "bg-[#e34b4b] animate-pulse" : "bg-[#e2c580]"
+                      isCenter ? "bg-[#e0343a] animate-pulse" : "bg-white/75"
                     }`}
                   />
                   {reel.number}
@@ -159,14 +159,14 @@ export default function AtelierReels() {
 
               {/* Center Play Button */}
               {isCenter && (
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-[#f5efe4]/92 text-[#161412] shadow-xl transition-transform duration-300 group-hover:scale-110">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[#a92227] shadow-xl ring-1 ring-black/5 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#a92227] group-hover:text-white">
                   <Play className="h-5 w-5 ml-0.5" fill="currentColor" />
                 </div>
               )}
 
               {/* Bottom caption */}
               <div className="absolute inset-x-4 bottom-4">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-[#e2c580] uppercase">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-[#e0343a] uppercase">
                   {reel.fabricType}
                 </p>
                 <p className="mt-0.5 text-[19px] font-semibold leading-tight text-white">
@@ -176,7 +176,7 @@ export default function AtelierReels() {
                 {isCenter && (
                   <div className="mt-3 h-[3px] w-full overflow-hidden rounded-full bg-white/25">
                     <div
-                      className="h-full rounded-full bg-[#e2c580] transition-all duration-100"
+                      className="h-full rounded-full bg-[#e0343a] transition-all duration-100"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
@@ -192,7 +192,7 @@ export default function AtelierReels() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#181514]/90 p-4 backdrop-blur-md"
           onClick={() => setLightboxReel(null)}
         >
           <button
@@ -206,25 +206,25 @@ export default function AtelierReels() {
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative aspect-[9/16] w-full max-w-[380px] overflow-hidden rounded-[26px] border border-[#c89d4c]/40 bg-[#14100e] shadow-2xl"
+            className="relative aspect-[9/16] w-full max-w-[380px] overflow-hidden rounded-[26px] border border-[#a92227]/55 bg-[#181514] shadow-2xl"
           >
             <img
               src={lightboxReel.image}
               alt={lightboxReel.title}
               className="h-full w-full object-cover animate-kenburns"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-transparent to-black/40" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#181514]/92 via-transparent to-black/40" />
 
             <div className="absolute inset-x-5 top-5 flex items-center justify-between text-[11px] font-bold tracking-[0.16em] text-white uppercase">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e34b4b]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1 backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e0343a]" />
                 {lightboxReel.number}
               </span>
               <span>{lightboxReel.duration}</span>
             </div>
 
             <div className="absolute inset-x-5 bottom-6">
-              <p className="text-[11px] font-bold tracking-[0.18em] text-[#e2c580] uppercase">
+              <p className="text-[11px] font-bold tracking-[0.18em] text-[#e0343a] uppercase">
                 {lightboxReel.fabricType} · {lightboxReel.location}
               </p>
               <h3 className="mt-1 text-[26px] font-bold text-white leading-tight">
@@ -240,7 +240,7 @@ export default function AtelierReels() {
                   setLightboxReel(null);
                   openStoreModal(`Inquiry from reel: ${title}`);
                 }}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c89d4c] py-3 text-[13px] font-bold text-[#1a0f0c] transition hover:bg-[#e2c580]"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#a92227] py-3 text-[13px] font-bold text-white shadow-[0_12px_28px_rgba(169,34,39,0.35)] transition hover:bg-[#c4282e]"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Book Fitting for This Look</span>

@@ -31,7 +31,7 @@ export default function AtelierFilm() {
             {[...ATELIER_LEFT_COLUMN, ...ATELIER_LEFT_COLUMN].map((src, idx) => (
               <div
                 key={`left-${idx}`}
-                className="aspect-[3/3.6] w-full overflow-hidden rounded-2xl bg-[#f5f0e8] shadow-sm"
+                className="aspect-[3/3.6] w-full overflow-hidden rounded-2xl bg-[#f4f2ef] shadow-sm"
               >
                 <img
                   src={src}
@@ -48,26 +48,26 @@ export default function AtelierFilm() {
 
         {/* Center Film Frame */}
         <div className="flex flex-1 max-w-[780px] flex-col items-center">
-          <div className="mb-3 flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#6d655f] uppercase">
-            <span className="inline-block h-[1px] w-7 bg-[#c89d4c]" />
+          <div className="mb-3 flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#5c5654] uppercase">
+            <span className="inline-block h-[1px] w-7 bg-[#a92227]" />
             <span>THE ATELIER FILM</span>
           </div>
           <h2 className="mb-7 text-center text-[clamp(2.3rem,4.6vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#161412]">
             Feel the <span className="text-gradient-brand">fit</span>
           </h2>
 
-          {/* Gold Border with Corner Brackets */}
+          {/* Tailored Border with Crimson Corner Brackets */}
           <div className="relative w-full p-3 sm:p-4">
             {/* Outer hairline frame */}
-            <div className="pointer-events-none absolute inset-1.5 rounded-2xl border border-[#c89d4c]/40" />
-            {/* Gold Corner Brackets */}
-            <span className="pointer-events-none absolute top-0 left-0 h-6 w-6 border-t-[1.5px] border-l-[1.5px] border-[#c89d4c]" />
-            <span className="pointer-events-none absolute top-0 right-0 h-6 w-6 border-t-[1.5px] border-r-[1.5px] border-[#c89d4c]" />
-            <span className="pointer-events-none absolute bottom-0 left-0 h-6 w-6 border-b-[1.5px] border-l-[1.5px] border-[#c89d4c]" />
-            <span className="pointer-events-none absolute bottom-0 right-0 h-6 w-6 border-b-[1.5px] border-r-[1.5px] border-[#c89d4c]" />
+            <div className="pointer-events-none absolute inset-1.5 rounded-2xl border border-[#231e1d]/20" />
+            {/* Crimson Corner Brackets */}
+            <span className="pointer-events-none absolute top-0 left-0 h-6 w-6 border-t-[1.5px] border-l-[1.5px] border-[#a92227]" />
+            <span className="pointer-events-none absolute top-0 right-0 h-6 w-6 border-t-[1.5px] border-r-[1.5px] border-[#a92227]" />
+            <span className="pointer-events-none absolute bottom-0 left-0 h-6 w-6 border-b-[1.5px] border-l-[1.5px] border-[#a92227]" />
+            <span className="pointer-events-none absolute bottom-0 right-0 h-6 w-6 border-b-[1.5px] border-r-[1.5px] border-[#a92227]" />
 
             {/* 16:9 Motion Film Showcase */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#181210] shadow-[0_24px_60px_rgba(24,18,16,0.2)]">
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#181514] shadow-[0_24px_60px_rgba(35,30,29,0.2)]">
               <img
                 key={currentFrame.image}
                 src={currentFrame.image}
@@ -79,7 +79,7 @@ export default function AtelierFilm() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
 
               {/* Chapter Caption Top Left */}
-              <div className="absolute top-4 left-4 rounded-full bg-black/45 px-3.5 py-1 text-[10.5px] font-semibold tracking-[0.16em] text-[#f3dfb0] uppercase backdrop-blur-md">
+              <div className="absolute top-4 left-4 rounded-full bg-black/50 px-3.5 py-1 text-[10.5px] font-semibold tracking-[0.16em] text-white/95 uppercase backdrop-blur-md">
                 {currentFrame.chapter} · {currentFrame.caption}
               </div>
 
@@ -100,7 +100,7 @@ export default function AtelierFilm() {
                 >
                   {soundOn ? (
                     <>
-                      <Volume2 className="h-3.5 w-3.5 text-[#e2c580]" />
+                      <Volume2 className="h-3.5 w-3.5 text-[#e0343a]" />
                       <span>Ambient On</span>
                     </>
                   ) : (
@@ -121,7 +121,7 @@ export default function AtelierFilm() {
                     onClick={() => setFrameIndex(i)}
                     aria-label={`Jump to chapter ${i + 1}`}
                     className={`h-1.5 rounded-full transition-all ${
-                      i === frameIndex ? "w-6 bg-[#e2c580]" : "w-1.5 bg-white/50"
+                      i === frameIndex ? "w-6 bg-[#e0343a]" : "w-1.5 bg-white/50 hover:bg-white/80"
                     }`}
                   />
                 ))}
@@ -131,10 +131,10 @@ export default function AtelierFilm() {
 
           <a
             href="#groom"
-            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#6b1422] pl-7 pr-2 py-2.5 text-[14px] font-semibold text-white shadow-[0_14px_34px_rgba(107,20,34,0.32)] transition hover:bg-[#821b2c]"
+            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#a92227] pl-7 pr-2 py-2.5 text-[14px] font-semibold text-white shadow-[0_14px_34px_rgba(169,34,39,0.28)] transition hover:bg-[#c4282e]"
           >
             <span>Explore the Collection</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#5e1320] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#a92227] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
             </span>
           </a>
@@ -146,7 +146,7 @@ export default function AtelierFilm() {
             {[...ATELIER_RIGHT_COLUMN, ...ATELIER_RIGHT_COLUMN].map((src, idx) => (
               <div
                 key={`right-${idx}`}
-                className="aspect-[3/3.6] w-full overflow-hidden rounded-2xl bg-[#f5f0e8] shadow-sm"
+                className="aspect-[3/3.6] w-full overflow-hidden rounded-2xl bg-[#f4f2ef] shadow-sm"
               >
                 <img
                   src={src}
