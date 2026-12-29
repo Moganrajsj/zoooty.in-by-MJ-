@@ -69,8 +69,8 @@ export default function TheRack() {
             <span>THE COLLECTION</span>
           </div>
           <h2 className="text-[clamp(2.2rem,4.6vw,3.7rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#161412]">
-            Every piece,{" "}
-            <span className="text-gradient-brand">on the rail.</span>
+            Signature cuts,{" "}
+            <span className="text-gradient-brand">tailored to order.</span>
           </h2>
         </div>
 

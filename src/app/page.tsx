@@ -10,6 +10,7 @@ import AtelierFilm from "@/components/AtelierFilm";
 import AtelierReels from "@/components/AtelierReels";
 import GroomCollection from "@/components/GroomCollection";
 import OurCraftSection from "@/components/OurCraftSection";
+import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import FreightScrollShowcase from "@/components/FreightScrollShowcase";
 import Footer from "@/components/Footer";
 import DrawersAndModals from "@/components/DrawersAndModals";
@@ -29,6 +30,7 @@ export default function HomePage() {
       <AtelierReels />
       <GroomCollection />
       <OurCraftSection />
+      <GoogleReviewsSection />
       <FreightScrollShowcase />
       <Footer />
       <DrawersAndModals />

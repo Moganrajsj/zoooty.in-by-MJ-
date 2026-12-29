@@ -60,42 +60,12 @@ export default function AtelierReels() {
             </h2>
           </div>
 
-          <div className="flex flex-col items-start gap-4 md:items-end">
+          <div className="flex flex-col items-start md:items-end">
             <p className="max-w-[330px] text-[13.5px] leading-relaxed text-[#5c5654] md:text-right">
               Five bespoke stories filmed inside Salem fitting rooms, sunlit
               verandas, and wedding evenings. Tap the centre reel to watch full
               screen.
             </p>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => selectIndex(activeIndex - 1)}
-                aria-label="Previous reel"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6d1cb] text-[#161412] transition hover:border-[#231e1d] hover:bg-[#231e1d] hover:text-white"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setAutoPlay((v) => !v)}
-                aria-label={autoPlay ? "Pause reel carousel" : "Play reel carousel"}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#231e1d] text-white transition hover:bg-[#a92227]"
-              >
-                {autoPlay ? (
-                  <Pause className="h-3.5 w-3.5" />
-                ) : (
-                  <Play className="h-3.5 w-3.5 ml-0.5" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => selectIndex(activeIndex + 1)}
-                aria-label="Next reel"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6d1cb] text-[#161412] transition hover:border-[#231e1d] hover:bg-[#231e1d] hover:text-white"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -185,6 +155,38 @@ export default function AtelierReels() {
             </button>
           );
         })}
+      </div>
+
+      {/* Carousel Controls */}
+      <div className="mt-7 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => selectIndex(activeIndex - 1)}
+          aria-label="Previous reel"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d6d1cb] text-[#161412] transition hover:border-[#231e1d] hover:bg-[#231e1d] hover:text-white"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setAutoPlay((v) => !v)}
+          aria-label={autoPlay ? "Pause reel carousel" : "Play reel carousel"}
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#231e1d] text-white transition hover:bg-[#a92227]"
+        >
+          {autoPlay ? (
+            <Pause className="h-3.5 w-3.5" />
+          ) : (
+            <Play className="h-3.5 w-3.5 ml-0.5" />
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => selectIndex(activeIndex + 1)}
+          aria-label="Next reel"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d6d1cb] text-[#161412] transition hover:border-[#231e1d] hover:bg-[#231e1d] hover:text-white"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
       </div>
 
       {/* Fullscreen Reel Lightbox */}

@@ -103,6 +103,21 @@ export interface WishlistItem {
   size?: SizeOption;
 }
 
+export interface GoogleReviewItem {
+  id: string;
+  author: string;
+  rating: 4 | 5;
+  time: string;
+  roleOrBadge?: string;
+  text: string;
+}
+
+export interface GoogleStarTier {
+  stars: 5 | 4 | 3 | 2 | 1;
+  count: number;
+  percentage: number;
+}
+
 export interface BrandData {
   name: string;
   wordmarkSubtitle: string;
@@ -121,6 +136,8 @@ export interface BrandData {
   hours: string;
   rating: string;
   reviewCount: string;
+  googleReviewsUrl: string;
+  googleBusinessName: string;
   mapsUrl: string;
   socials: { label: string; url: string }[];
   services: { title: string; description: string; startingFrom: string }[];
