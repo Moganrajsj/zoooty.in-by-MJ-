@@ -197,8 +197,8 @@ export default function FreightScrollShowcase() {
       ctx.fillStyle = "#12100f";
       ctx.fillRect(0, 0, w, h);
 
-      // One-shot overhead crane climb away from the chalk-marked cutting table (0.00 -> 0.80)
-      const climbT = smoothstep(0, 0.8, p);
+      // Smooth overhead crane climb away from the chalk-marked cutting table across the full section (0.00 -> 1.00)
+      const climbT = smoothstep(0, 1, p);
       const iw = imgCuttingTable.naturalWidth || 1536;
       const ih = imgCuttingTable.naturalHeight || 864;
       const baseDeviceRatio = Math.max((w * currentDpr) / iw, (h * currentDpr) / ih);
@@ -243,85 +243,26 @@ export default function FreightScrollShowcase() {
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle drifting atelier dust motes
-      const moteFade = 1 - smoothstep(0.8, 0.98, p);
-      if (moteFade > 0.01) {
-        for (let i = 0; i < ATELIER_MOTES.length; i++) {
-          const m = ATELIER_MOTES[i];
-          const mx = ((m.x + p * m.driftX + 1) % 1) * w;
-          const my = ((m.y - p * m.driftY + 1) % 1) * h;
-          const radius = m.r * (1 + (i % 3) * 0.25);
-          const a = m.alpha * moteFade;
+      // Subtle drifting atelier dust motes kept alive throughout the entire scroll
+      for (let i = 0; i < ATELIER_MOTES.length; i++) {
+        const m = ATELIER_MOTES[i];
+        const mx = ((m.x + p * m.driftX + 1) % 1) * w;
+        const my = ((m.y - p * m.driftY + 1) % 1) * h;
+        const radius = m.r * (1 + (i % 3) * 0.25);
+        const a = m.alpha;
 
-          const glow = ctx.createRadialGradient(mx, my, 0, mx, my, radius * 3.2);
-          if (m.crimson) {
-            glow.addColorStop(0, `rgba(224, 52, 58, ${a.toFixed(3)})`);
-            glow.addColorStop(1, "rgba(224, 52, 58, 0)");
-          } else {
-            glow.addColorStop(0, `rgba(250, 249, 247, ${a.toFixed(3)})`);
-            glow.addColorStop(1, "rgba(250, 249, 247, 0)");
-          }
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(mx, my, radius * 3.2, 0, Math.PI * 2);
-          ctx.fill();
+        const glow = ctx.createRadialGradient(mx, my, 0, mx, my, radius * 3.2);
+        if (m.crimson) {
+          glow.addColorStop(0, `rgba(224, 52, 58, ${a.toFixed(3)})`);
+          glow.addColorStop(1, "rgba(224, 52, 58, 0)");
+        } else {
+          glow.addColorStop(0, `rgba(250, 249, 247, ${a.toFixed(3)})`);
+          glow.addColorStop(1, "rgba(250, 249, 247, 0)");
         }
-      }
-
-      // Phase 3 (0.74 -> 1.00): Nocturnal #181514 charcoal & #a92227 crimson mist clouds rolling inward
-      const tEnd = smoothstep(0.74, 0.99, p);
-      if (tEnd > 0.002) {
-        const inward = tEnd * w * 0.42;
-
-        // Left rolling charcoal cloud plume
-        const leftCloud = ctx.createRadialGradient(
-          -w * 0.1 + inward,
-          h * 0.56,
-          w * 0.04,
-          -w * 0.05 + inward,
-          h * 0.56,
-          Math.max(w, h) * 0.72
-        );
-        leftCloud.addColorStop(0, `rgba(24, 21, 20, ${(0.95 * tEnd).toFixed(3)})`);
-        leftCloud.addColorStop(0.55, `rgba(24, 21, 20, ${(0.68 * tEnd).toFixed(3)})`);
-        leftCloud.addColorStop(1, "rgba(24, 21, 20, 0)");
-        ctx.fillStyle = leftCloud;
-        ctx.fillRect(0, 0, w, h);
-
-        // Right rolling charcoal cloud plume
-        const rightCloud = ctx.createRadialGradient(
-          w * 1.1 - inward,
-          h * 0.54,
-          w * 0.04,
-          w * 1.05 - inward,
-          h * 0.54,
-          Math.max(w, h) * 0.72
-        );
-        rightCloud.addColorStop(0, `rgba(24, 21, 20, ${(0.95 * tEnd).toFixed(3)})`);
-        rightCloud.addColorStop(0.55, `rgba(24, 21, 20, ${(0.68 * tEnd).toFixed(3)})`);
-        rightCloud.addColorStop(1, "rgba(24, 21, 20, 0)");
-        ctx.fillStyle = rightCloud;
-        ctx.fillRect(0, 0, w, h);
-
-        // Settling suiting charcoal blanket (#181514) for seamless Footer continuity
-        const settleAlpha = Math.pow(tEnd, 1.2) * 0.92;
-        ctx.fillStyle = `rgba(24, 21, 20, ${settleAlpha.toFixed(3)})`;
-        ctx.fillRect(0, 0, w, h);
-
-        // Warm Zoooty Crimson horizon glow above Footer seam
-        const horizonGlow = ctx.createRadialGradient(
-          w * 0.5,
-          h * 0.82,
-          0,
-          w * 0.5,
-          h * 0.82,
-          Math.max(w * 0.52, h * 0.55)
-        );
-        horizonGlow.addColorStop(0, `rgba(169, 34, 39, ${(0.3 * tEnd).toFixed(3)})`);
-        horizonGlow.addColorStop(0.52, `rgba(169, 34, 39, ${(0.11 * tEnd).toFixed(3)})`);
-        horizonGlow.addColorStop(1, "rgba(24, 21, 20, 0)");
-        ctx.fillStyle = horizonGlow;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(mx, my, radius * 3.2, 0, Math.PI * 2);
+        ctx.fill();
       }
     };
 
@@ -436,14 +377,14 @@ export default function FreightScrollShowcase() {
           className="pointer-events-none absolute inset-y-20 left-1/2 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-white/12 to-transparent md:block"
         />
 
-        {/* Top & Bottom Edge Blends (#181514 at bottom to melt seamlessly into Footer) */}
+        {/* Subtle Top & Bottom Edge Framing */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#12100f]/85 via-[#12100f]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#12100f]/75 via-[#12100f]/25 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#181514] via-[#181514]/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#12100f]/55 to-transparent"
         />
       </div>
 

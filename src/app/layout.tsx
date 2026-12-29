@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import {
+  Inter,
+  Archivo,
   Plus_Jakarta_Sans,
   Oswald,
   Cormorant_Garamond,
@@ -8,6 +10,20 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-archivo",
+  display: "swap",
+});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -62,7 +78,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${oswald.variable} ${cormorant.variable} ${archivoBlack.variable} ${bodoniItalic.variable}`}
+      className={`${inter.variable} ${archivo.variable} ${plusJakarta.variable} ${oswald.variable} ${cormorant.variable} ${archivoBlack.variable} ${bodoniItalic.variable}`}
     >
       <body className="min-h-screen bg-white text-[#161412] antialiased">
         <StoreProvider>{children}</StoreProvider>
